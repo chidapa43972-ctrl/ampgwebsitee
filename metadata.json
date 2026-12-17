@@ -1,0 +1,6 @@
+{
+  "name": "almond progress Official Fanbase",
+  "description": "Bilingual official fanbase hub for GMMTV actors Almond & Progress, featuring Pon Pon, schedules, achievements, and 1st Fan Meeting info.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

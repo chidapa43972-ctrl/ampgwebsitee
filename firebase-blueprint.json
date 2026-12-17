@@ -1,0 +1,537 @@
+{
+  "entities": {
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Authorized CMS administrator record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 254 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "addedBy", "createdAt", "updatedAt"]
+    },
+    "CmsSeedMeta": {
+      "title": "CmsSeedMeta",
+      "description": "Metadata document tracking whether restored initial CMS data has been saved to Firestore.",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "version": { "type": "number" },
+        "seededBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "version", "seededBy", "createdAt", "updatedAt"]
+    },
+    "SiteSettingsDoc": {
+      "title": "SiteSettingsDoc",
+      "description": "Global bilingual brand, hero banner, social links, and disclaimer settings.",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["published"] },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fanbaseIdentity": { "type": "object" },
+        "tagline": { "type": "object" },
+        "heroWelcome": { "type": "object" },
+        "heroImage": { "type": "string", "maxLength": 2000 },
+        "ponPonCornerMessage": { "type": "object" },
+        "contactEmail": { "type": "string", "maxLength": 254 },
+        "disclaimer": { "type": "object" },
+        "copyrightText": { "type": "string", "maxLength": 300 },
+        "socialLinks": { "type": "array" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "status",
+        "brandName",
+        "fanbaseIdentity",
+        "tagline",
+        "heroWelcome",
+        "heroImage",
+        "ponPonCornerMessage",
+        "contactEmail",
+        "disclaimer",
+        "copyrightText",
+        "socialLinks",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProfileDoc": {
+      "title": "ProfileDoc",
+      "description": "Artist or mascot bilingual profile document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleType": { "type": "string", "enum": ["member", "mascot"] },
+        "fullName": { "type": "object" },
+        "nickname": { "type": "object" },
+        "tagline": { "type": "object" },
+        "bio": { "type": "object" },
+        "photoUrl": { "type": "string", "maxLength": 2000 },
+        "birthDate": { "type": "string", "maxLength": 40 },
+        "affiliation": { "type": "object" },
+        "debutYear": { "type": "string", "maxLength": 20 },
+        "interests": { "type": "object" },
+        "facts": { "type": "object" },
+        "socialLinks": { "type": "array" },
+        "selectedWorks": { "type": "array" },
+        "orderIndex": { "type": "number" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "slug",
+        "roleType",
+        "fullName",
+        "nickname",
+        "tagline",
+        "bio",
+        "photoUrl",
+        "birthDate",
+        "affiliation",
+        "debutYear",
+        "interests",
+        "facts",
+        "socialLinks",
+        "selectedWorks",
+        "orderIndex",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NewsDoc": {
+      "title": "NewsDoc",
+      "description": "Bilingual fanbase news or announcement item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "object" },
+        "summary": { "type": "object" },
+        "content": { "type": "object" },
+        "category": { "type": "object" },
+        "coverImage": { "type": "string", "maxLength": 2000 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "sourceUrl": { "type": "string", "maxLength": 2000 },
+        "sourceLabel": { "type": "object" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "content",
+        "category",
+        "coverImage",
+        "publishedAt",
+        "sourceUrl",
+        "sourceLabel",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduleDoc": {
+      "title": "ScheduleDoc",
+      "description": "Bilingual schedule or event calendar entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "object" },
+        "description": { "type": "object" },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "venue": { "type": "object" },
+        "category": { "type": "string", "maxLength": 60 },
+        "confirmation": { "type": "string", "enum": ["confirmed", "tentative"] },
+        "isFeaturedCountdown": { "type": "boolean" },
+        "photos": { "type": "array" },
+        "sourceUrl": { "type": "string", "maxLength": 2000 },
+        "hashtags": { "type": "array" },
+        "keywords": { "type": "object" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "eventDate",
+        "startTime",
+        "endTime",
+        "venue",
+        "category",
+        "confirmation",
+        "isFeaturedCountdown",
+        "photos",
+        "sourceUrl",
+        "hashtags",
+        "keywords",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HashtagDoc": {
+      "title": "HashtagDoc",
+      "description": "Event hashtag and bilingual keyword archive record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "scheduleId": { "type": "string", "maxLength": 128 },
+        "tag": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "keywordEn": { "type": "string", "maxLength": 200 },
+        "keywordTh": { "type": "string", "maxLength": 200 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "scheduleId",
+        "tag",
+        "keywordEn",
+        "keywordTh",
+        "eventDate",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AchievementDoc": {
+      "title": "AchievementDoc",
+      "description": "Bilingual series, award, show, or milestone archive item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "object" },
+        "description": { "type": "object" },
+        "category": { "type": "string", "maxLength": 60 },
+        "year": { "type": "string", "maxLength": 20 },
+        "dateLabel": { "type": "string", "maxLength": 80 },
+        "coverImage": { "type": "string", "maxLength": 2000 },
+        "galleryImages": { "type": "array" },
+        "referenceUrl": { "type": "string", "maxLength": 2000 },
+        "referenceLabel": { "type": "object" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "category",
+        "year",
+        "dateLabel",
+        "coverImage",
+        "galleryImages",
+        "referenceUrl",
+        "referenceLabel",
+        "featured",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SongDoc": {
+      "title": "SongDoc",
+      "description": "Bilingual duo song and music streaming metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "object" },
+        "artist": { "type": "object" },
+        "projectLabel": { "type": "object" },
+        "releaseYear": { "type": "string", "maxLength": 20 },
+        "coverImage": { "type": "string", "maxLength": 2000 },
+        "youtubeUrl": { "type": "string", "maxLength": 2000 },
+        "spotifyUrl": { "type": "string", "maxLength": 2000 },
+        "appleMusicUrl": { "type": "string", "maxLength": 2000 },
+        "note": { "type": "object" },
+        "featuredOnHome": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "artist",
+        "projectLabel",
+        "releaseYear",
+        "coverImage",
+        "youtubeUrl",
+        "spotifyUrl",
+        "appleMusicUrl",
+        "note",
+        "featuredOnHome",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EventDoc": {
+      "title": "EventDoc",
+      "description": "Fan meeting event document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "venueId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "object" },
+        "subtitle": { "type": "object" },
+        "posterImage": { "type": "string", "maxLength": 2000 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "startTime": { "type": "string", "maxLength": 20 },
+        "endTime": { "type": "string", "maxLength": 20 },
+        "description": { "type": "object" },
+        "ticketInfo": { "type": "object" },
+        "livestreamInfo": { "type": "object" },
+        "announcements": { "type": "array" },
+        "sourceUrl": { "type": "string", "maxLength": 2000 },
+        "sourceLabel": { "type": "object" },
+        "isFeatured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "venueId",
+        "title",
+        "subtitle",
+        "posterImage",
+        "eventDate",
+        "startTime",
+        "endTime",
+        "description",
+        "ticketInfo",
+        "livestreamInfo",
+        "announcements",
+        "sourceUrl",
+        "sourceLabel",
+        "isFeatured",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VenueDoc": {
+      "title": "VenueDoc",
+      "description": "Fan meeting venue information document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "name": { "type": "object" },
+        "address": { "type": "object" },
+        "cityCountry": { "type": "object" },
+        "photos": { "type": "array" },
+        "googleMapsUrl": { "type": "string", "maxLength": 2000 },
+        "transportation": { "type": "object" },
+        "seatingDisclaimer": { "type": "object" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "status",
+        "name",
+        "address",
+        "cityCountry",
+        "photos",
+        "googleMapsUrl",
+        "transportation",
+        "seatingDisclaimer",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SeatingSectionDoc": {
+      "title": "SeatingSectionDoc",
+      "description": "Interactive 3D hall seating section geometry and details.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "venueId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "code": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "object" },
+        "tier": { "type": "string", "enum": ["Front Tier", "Center Tier", "Upper Tier"] },
+        "colorHex": { "type": "string", "maxLength": 20 },
+        "description": { "type": "object" },
+        "notes": { "type": "object" },
+        "isReferenceDemo": { "type": "boolean" },
+        "posX": { "type": "number" },
+        "posY": { "type": "number" },
+        "posZ": { "type": "number" },
+        "width": { "type": "number" },
+        "depth": { "type": "number" },
+        "height": { "type": "number" },
+        "rotY": { "type": "number" },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "venueId",
+        "status",
+        "code",
+        "name",
+        "tier",
+        "colorHex",
+        "description",
+        "notes",
+        "isReferenceDemo",
+        "posX",
+        "posY",
+        "posZ",
+        "width",
+        "depth",
+        "height",
+        "rotY",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryDoc": {
+      "title": "GalleryDoc",
+      "description": "Bilingual curated photo gallery item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "object" },
+        "caption": { "type": "object" },
+        "imageUrl": { "type": "string", "maxLength": 2000 },
+        "category": { "type": "string", "maxLength": 80 },
+        "takenAt": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "title",
+        "caption",
+        "imageUrl",
+        "category",
+        "takenAt",
+        "status",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TranslationDoc": {
+      "title": "TranslationDoc",
+      "description": "Custom bilingual UI text override document.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["published"] },
+        "key": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "en": { "type": "string", "maxLength": 4000 },
+        "th": { "type": "string", "maxLength": 4000 },
+        "group": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "status", "key", "en", "th", "group", "updatedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Authorized admin UIDs granted write privileges across CMS collections."
+    },
+    "/cms_meta/{metaId}": {
+      "schema": { "$ref": "#/entities/CmsSeedMeta" },
+      "description": "Seed state metadata document."
+    },
+    "/cms_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettingsDoc" },
+      "description": "Global site settings document (id: default)."
+    },
+    "/cms_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/ProfileDoc" },
+      "description": "Artist and mascot profile documents."
+    },
+    "/cms_news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsDoc" },
+      "description": "News and official announcement documents."
+    },
+    "/cms_schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduleDoc" },
+      "description": "Event schedule documents."
+    },
+    "/cms_hashtags/{hashtagId}": {
+      "schema": { "$ref": "#/entities/HashtagDoc" },
+      "description": "Hashtag and keyword archive documents."
+    },
+    "/cms_achievements/{achievementId}": {
+      "schema": { "$ref": "#/entities/AchievementDoc" },
+      "description": "Series, awards, shows, and milestone documents."
+    },
+    "/cms_songs/{songId}": {
+      "schema": { "$ref": "#/entities/SongDoc" },
+      "description": "Duo songs and music links."
+    },
+    "/cms_events/{eventId}": {
+      "schema": { "$ref": "#/entities/EventDoc" },
+      "description": "Fan meeting event documents."
+    },
+    "/cms_venues/{venueId}": {
+      "schema": { "$ref": "#/entities/VenueDoc" },
+      "description": "Fan meeting venue documents."
+    },
+    "/cms_seating_sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/SeatingSectionDoc" },
+      "description": "Interactive 3D hall seating sections."
+    },
+    "/cms_galleries/{galleryId}": {
+      "schema": { "$ref": "#/entities/GalleryDoc" },
+      "description": "Gallery image documents."
+    },
+    "/cms_translations/{translationId}": {
+      "schema": { "$ref": "#/entities/TranslationDoc" },
+      "description": "Custom bilingual UI translation overrides."
+    }
+  }
+}
