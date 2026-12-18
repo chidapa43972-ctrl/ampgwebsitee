@@ -1,4 +1,9 @@
-import type { Language, TranslationEntry } from '../types/cms.ts';
+import type {
+  AchievementCategory,
+  Language,
+  ScheduleCategory,
+  TranslationEntry,
+} from '../types/cms.ts';
 
 export const STATIC_TRANSLATIONS = {
   en: {
@@ -168,19 +173,15 @@ export const STATIC_TRANSLATIONS = {
       noResults: 'No matching entries found.',
     },
     categories: {
-      fanMeeting: 'Fan Meeting',
-      liveEvent: 'Live Event',
-      tvVariety: 'TV & Variety',
-      brandAppearance: 'Brand Appearance',
-      release: 'Release',
-      livestream: 'Livestream',
+      almond: 'Almond',
+      progress: 'Progress',
+      almondProgress: 'AlmondProgress',
+      pompon: 'PONPON',
       series: 'Series',
       movies: 'Movies',
-      music: 'Music',
-      televisionShows: 'Television Shows',
-      performances: 'Performances',
+      varietyShow: 'Variety Show',
       awards: 'Awards',
-      specialProjects: 'Special Projects',
+      behindTheScenes: 'Behind the Scenes & Reaction',
     },
   },
   th: {
@@ -350,19 +351,15 @@ export const STATIC_TRANSLATIONS = {
       noResults: 'ไม่พบข้อมูลที่ต้องการ',
     },
     categories: {
-      fanMeeting: 'Fan Meeting',
-      liveEvent: 'Live Event',
-      tvVariety: 'TV & Variety',
-      brandAppearance: 'Brand Appearance',
-      release: 'Release',
-      livestream: 'Livestream',
+      almond: 'Almond',
+      progress: 'Progress',
+      almondProgress: 'AlmondProgress',
+      pompon: 'PONPON',
       series: 'Series',
       movies: 'Movies',
-      music: 'Music',
-      televisionShows: 'Television Shows',
-      performances: 'Performances',
+      varietyShow: 'Variety Show',
       awards: 'Awards',
-      specialProjects: 'Special Projects',
+      behindTheScenes: 'Behind the Scenes & Reaction',
     },
   },
 } as const;
@@ -479,21 +476,59 @@ export function getTranslationOverride(
   return lang === 'th' ? found.th || fallback : found.en || fallback;
 }
 
+export function normalizeScheduleCategory(category: string): ScheduleCategory {
+  if (category === 'Almond' || category === 'Progress' || category === 'AlmondProgress' || category === 'PONPON') {
+    return category;
+  }
+  const lower = (category || '').trim().toLowerCase();
+  if (lower === 'almond') return 'Almond';
+  if (lower === 'progress') return 'Progress';
+  if (lower === 'pompon' || lower === 'ponpon' || lower === 'pon pon') return 'PONPON';
+  return 'AlmondProgress';
+}
+
+export function normalizeAchievementCategory(category: string): AchievementCategory {
+  if (
+    category === 'Series' ||
+    category === 'Movies' ||
+    category === 'Variety Show' ||
+    category === 'Awards' ||
+    category === 'Behind the Scenes & Reaction'
+  ) {
+    return category;
+  }
+  const lower = (category || '').trim().toLowerCase();
+  if (lower === 'television shows' || lower === 'variety show' || lower === 'tv & variety') {
+    return 'Variety Show';
+  }
+  if (lower === 'special projects' || lower === 'behind the scenes & reaction') {
+    return 'Behind the Scenes & Reaction';
+  }
+  if (lower === 'movies') return 'Movies';
+  if (lower === 'awards') return 'Awards';
+  return 'Series';
+}
+
 export function getCategoryLabel(texts: ResolvedSiteTexts, category: string): string {
   const map: Record<string, string> = {
-    'Fan Meeting': texts.categories.fanMeeting,
-    'Live Event': texts.categories.liveEvent,
-    'TV & Variety': texts.categories.tvVariety,
-    'Brand Appearance': texts.categories.brandAppearance,
-    Release: texts.categories.release,
-    Livestream: texts.categories.livestream,
+    Almond: texts.categories.almond,
+    Progress: texts.categories.progress,
+    AlmondProgress: texts.categories.almondProgress,
+    PONPON: texts.categories.pompon,
+    Pompon: texts.categories.pompon,
+    'Fan Meeting': texts.categories.almondProgress,
+    'Live Event': texts.categories.almondProgress,
+    'TV & Variety': texts.categories.almondProgress,
+    'Brand Appearance': texts.categories.almondProgress,
+    Release: texts.categories.almondProgress,
+    Livestream: texts.categories.almondProgress,
     Series: texts.categories.series,
     Movies: texts.categories.movies,
-    Music: texts.categories.music,
-    'Television Shows': texts.categories.televisionShows,
-    Performances: texts.categories.performances,
+    'Variety Show': texts.categories.varietyShow,
+    'Television Shows': texts.categories.varietyShow,
     Awards: texts.categories.awards,
-    'Special Projects': texts.categories.specialProjects,
+    'Behind the Scenes & Reaction': texts.categories.behindTheScenes,
+    'Special Projects': texts.categories.behindTheScenes,
   };
   return map[category] || category;
 }

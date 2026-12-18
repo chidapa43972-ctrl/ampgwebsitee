@@ -2,24 +2,16 @@ export type Language = 'en' | 'th';
 
 export type PublishStatus = 'published' | 'draft';
 
-export type ScheduleCategory =
-  | 'Fan Meeting'
-  | 'Live Event'
-  | 'TV & Variety'
-  | 'Brand Appearance'
-  | 'Release'
-  | 'Livestream';
+export type ScheduleCategory = 'Almond' | 'Progress' | 'AlmondProgress' | 'PONPON';
 
 export type ScheduleConfirmation = 'confirmed' | 'tentative';
 
 export type AchievementCategory =
   | 'Series'
   | 'Movies'
-  | 'Music'
-  | 'Television Shows'
-  | 'Performances'
+  | 'Variety Show'
   | 'Awards'
-  | 'Special Projects';
+  | 'Behind the Scenes & Reaction';
 
 export interface BilingualText {
   en: string;

@@ -2,7 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ExternalLink, Search, X } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
-import { formatLocalizedDate, getCategoryLabel, getSiteTexts } from '../i18n/translations';
+import {
+  formatLocalizedDate,
+  getCategoryLabel,
+  getSiteTexts,
+  normalizeAchievementCategory,
+} from '../i18n/translations';
 import { SafeImage } from '../components/SafeImage';
 import { isSafeUrl } from '../services/cmsService';
 import type { Achievement, AchievementCategory, Language } from '../types/cms';
@@ -10,11 +15,9 @@ import type { Achievement, AchievementCategory, Language } from '../types/cms';
 const ACHIEVEMENT_CATEGORIES: AchievementCategory[] = [
   'Series',
   'Movies',
-  'Music',
-  'Television Shows',
-  'Performances',
+  'Variety Show',
   'Awards',
-  'Special Projects',
+  'Behind the Scenes & Reaction',
 ];
 
 export function AchievementsPage({ lang }: { lang: Language }) {
@@ -47,7 +50,9 @@ export function AchievementsPage({ lang }: { lang: Language }) {
     const q = search.trim().toLowerCase();
     return cms.achievements
       .filter((item) => {
-        if (category !== 'all' && item.category !== category) return false;
+        if (category !== 'all' && normalizeAchievementCategory(item.category) !== category) {
+          return false;
+        }
         if (yearFilter !== 'all' && item.year !== yearFilter) return false;
         if (!q) return true;
         return (

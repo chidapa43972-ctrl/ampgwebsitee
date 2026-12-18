@@ -19,6 +19,7 @@ import {
   formatLocalizedWeekdayDate,
   getCategoryLabel,
   getSiteTexts,
+  normalizeScheduleCategory,
 } from '../i18n/translations';
 import { SafeImage } from '../components/SafeImage';
 import { isSafeUrl } from '../services/cmsService';
@@ -26,14 +27,7 @@ import type { Language, ScheduleCategory, ScheduleItem } from '../types/cms';
 
 type CalendarView = 'month' | 'week' | 'agenda';
 
-const CATEGORIES: ScheduleCategory[] = [
-  'Fan Meeting',
-  'Live Event',
-  'TV & Variety',
-  'Brand Appearance',
-  'Release',
-  'Livestream',
-];
+const CATEGORIES: ScheduleCategory[] = ['Almond', 'Progress', 'AlmondProgress', 'PONPON'];
 
 function toIsoDate(date: Date): string {
   const y = date.getFullYear();
@@ -80,7 +74,9 @@ export function SchedulePage({ lang }: { lang: Language }) {
   const filteredSchedules = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return cms.schedules.filter((item) => {
-      if (categoryFilter !== 'all' && item.category !== categoryFilter) return false;
+      if (categoryFilter !== 'all' && normalizeScheduleCategory(item.category) !== categoryFilter) {
+        return false;
+      }
       if (!q) return true;
       return (
         item.title.en.toLowerCase().includes(q) ||

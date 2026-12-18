@@ -19,7 +19,11 @@ import {
   OperationType,
 } from '../firebase';
 import { INITIAL_CMS_DATA } from '../constants/cmsSeed';
-import { DEFAULT_TRANSLATION_ENTRIES } from '../i18n/translations';
+import {
+  DEFAULT_TRANSLATION_ENTRIES,
+  normalizeAchievementCategory,
+  normalizeScheduleCategory,
+} from '../i18n/translations';
 import type {
   Achievement,
   BilingualText,
@@ -200,7 +204,7 @@ function stripScheduleDoc(data: DocumentData): ScheduleItem {
     startTime: data.startTime ?? '',
     endTime: data.endTime ?? '',
     venue: data.venue,
-    category: data.category,
+    category: normalizeScheduleCategory(data.category),
     confirmation: data.confirmation === 'tentative' ? 'tentative' : 'confirmed',
     isFeaturedCountdown: Boolean(data.isFeaturedCountdown),
     photos: Array.isArray(data.photos) ? data.photos : [],
@@ -228,7 +232,7 @@ function stripAchievementDoc(data: DocumentData): Achievement {
     id: data.id,
     title: data.title,
     description: data.description,
-    category: data.category,
+    category: normalizeAchievementCategory(data.category),
     year: data.year ?? '',
     dateLabel: data.dateLabel ?? '',
     coverImage: data.coverImage ?? '',
@@ -686,7 +690,7 @@ function buildSchedulePayload(item: ScheduleItem, uid: string) {
     startTime: clampStr(item.startTime, 20),
     endTime: clampStr(item.endTime, 20),
     venue: clampBilingual(item.venue, 300),
-    category: clampStr(item.category, 60, 'Live Event'),
+    category: normalizeScheduleCategory(item.category),
     confirmation: item.confirmation === 'tentative' ? 'tentative' : 'confirmed',
     isFeaturedCountdown: Boolean(item.isFeaturedCountdown),
     photos: (item.photos || []).slice(0, 10).map((p) => clampUrl(p)).filter(Boolean),
@@ -721,7 +725,7 @@ function buildAchievementPayload(item: Achievement, uid: string) {
     id,
     title: clampBilingual(item.title, 300),
     description: clampBilingual(item.description, 5000),
-    category: clampStr(item.category, 60, 'Series'),
+    category: normalizeAchievementCategory(item.category),
     year: clampStr(item.year, 20),
     dateLabel: clampStr(item.dateLabel, 80),
     coverImage: clampUrl(item.coverImage),

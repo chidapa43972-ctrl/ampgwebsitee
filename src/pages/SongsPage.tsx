@@ -36,7 +36,7 @@ export function SongsPage({ lang }: { lang: Language }) {
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#4E89B4]">
             <Music className="w-4 h-4" aria-hidden="true" />
-            <span>{texts.categories.music}</span>
+            <span>{texts.nav.songs}</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#24435A]">
             {t.pageTitle}

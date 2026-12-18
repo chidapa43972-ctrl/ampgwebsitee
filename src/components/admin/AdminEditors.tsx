@@ -12,7 +12,11 @@ import {
 } from 'lucide-react';
 import { ImageUploaderField } from './ImageUploaderField';
 import { SafeImage } from '../SafeImage';
-import { DEFAULT_TRANSLATION_ENTRIES } from '../../i18n/translations';
+import {
+  DEFAULT_TRANSLATION_ENTRIES,
+  normalizeAchievementCategory,
+  normalizeScheduleCategory,
+} from '../../i18n/translations';
 import { changeAdminPassword, getAdminAuthStatus, type DataMode } from '../../services/cmsService';
 import type {
   Achievement,
@@ -940,7 +944,7 @@ export function ProfilesModule({ cms, token, lang, onSaveCollection }: EditorCon
                   className="sm:col-span-2 px-2.5 py-1.5 text-xs rounded-lg bg-[#F5F9FC] border border-[#DCEEFF]"
                 />
                 <select
-                  value={wk.type}
+                  value={normalizeAchievementCategory(wk.type)}
                   onChange={(e) => {
                     const next = [...editing.selectedWorks];
                     next[idx] = { ...wk, type: e.target.value as SelectedWork['type'] };
@@ -952,11 +956,9 @@ export function ProfilesModule({ cms, token, lang, onSaveCollection }: EditorCon
                     [
                       'Series',
                       'Movies',
-                      'Music',
-                      'Television Shows',
-                      'Performances',
+                      'Variety Show',
                       'Awards',
-                      'Special Projects',
+                      'Behind the Scenes & Reaction',
                     ] as AchievementCategory[]
                   ).map((cat) => (
                     <option key={cat} value={cat}>
@@ -1118,7 +1120,7 @@ export function SchedulesModule({ cms, token, lang, onSaveCollection }: EditorCo
             startTime: '15:00',
             endTime: '18:00',
             venue: { en: '', th: '' },
-            category: 'Live Event',
+            category: 'AlmondProgress',
             confirmation: 'confirmed',
             isFeaturedCountdown: false,
             photos: [],
@@ -1187,26 +1189,19 @@ export function SchedulesModule({ cms, token, lang, onSaveCollection }: EditorCo
               className="px-3 py-2 text-xs rounded-lg bg-[#FFFFFF] border border-[#DCEEFF]"
             />
             <select
-              value={editing.category}
+              value={normalizeScheduleCategory(editing.category)}
               onChange={(e) =>
                 setEditing({ ...editing, category: e.target.value as ScheduleCategory })
               }
               className="px-3 py-2 text-xs rounded-lg bg-[#FFFFFF] border border-[#DCEEFF]"
             >
-              {(
-                [
-                  'Fan Meeting',
-                  'Live Event',
-                  'TV & Variety',
-                  'Brand Appearance',
-                  'Release',
-                  'Livestream',
-                ] as ScheduleCategory[]
-              ).map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
+              {(['Almond', 'Progress', 'AlmondProgress', 'PONPON'] as ScheduleCategory[]).map(
+                (c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                )
+              )}
             </select>
             <select
               value={editing.confirmation}
@@ -1661,7 +1656,7 @@ export function AchievementsModule({ cms, token, lang, onSaveCollection }: Edito
               className="px-3 py-2 text-xs rounded-lg bg-[#FFFFFF] border border-[#DCEEFF]"
             />
             <select
-              value={editing.category}
+              value={normalizeAchievementCategory(editing.category)}
               onChange={(e) =>
                 setEditing({ ...editing, category: e.target.value as AchievementCategory })
               }
@@ -1671,11 +1666,9 @@ export function AchievementsModule({ cms, token, lang, onSaveCollection }: Edito
                 [
                   'Series',
                   'Movies',
-                  'Music',
-                  'Television Shows',
-                  'Performances',
+                  'Variety Show',
                   'Awards',
-                  'Special Projects',
+                  'Behind the Scenes & Reaction',
                 ] as AchievementCategory[]
               ).map((c) => (
                 <option key={c} value={c}>
