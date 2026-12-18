@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "ALMONDPROGRESS",
-  "short_name": "ALMONDPROGRESS",
-  "description": "ALMONDPROGRESS Official Fanbase",
+  "name": "AMPG WEB",
+  "short_name": "AMPG WEB",
+  "description": "AMPG WEB — Official fanbase website for Almond & Progress",
   "start_url": "/en/",
   "scope": "/",
   "display": "standalone",
