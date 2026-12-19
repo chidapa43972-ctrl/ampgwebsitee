@@ -2784,29 +2784,53 @@ export function SongsModule({ cms, token, lang, onSaveCollection }: EditorContex
 function mergeSiteTextRows(existing: TranslationEntry[]): TranslationEntry[] {
   const byKey = new Map<string, TranslationEntry>();
   for (const item of existing) {
-    byKey.set(item.key, item);
+    const cleanKey = (item?.key || '').trim();
+    if (!cleanKey) continue;
+    byKey.set(cleanKey, { ...item, key: cleanKey });
   }
   const merged: TranslationEntry[] = [];
-  const seen = new Set<string>();
+  const seenKeys = new Set<string>();
+  const usedIds = new Set<string>();
+
+  const allocateUniqueId = (preferred: string | undefined, key: string): string => {
+    const safePreferred = (preferred || '').replace(/[^a-zA-Z0-9_-]/g, '-');
+    const safeFromKey = `tr-${key.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
+    for (const candidate of [safePreferred, safeFromKey]) {
+      if (candidate && !usedIds.has(candidate)) {
+        usedIds.add(candidate);
+        return candidate;
+      }
+    }
+    const base = safeFromKey || 'tr';
+    let suffix = 2;
+    while (usedIds.has(`${base}-${suffix}`)) suffix += 1;
+    const unique = `${base}-${suffix}`;
+    usedIds.add(unique);
+    return unique;
+  };
 
   for (const def of DEFAULT_TRANSLATION_ENTRIES) {
     const saved = byKey.get(def.key);
+    const id = allocateUniqueId(def.id, def.key);
     merged.push(
       saved
         ? {
             ...saved,
+            id,
+            key: def.key,
             group: saved.group || def.group,
           }
-        : def
+        : { ...def, id }
     );
-    seen.add(def.key);
+    seenKeys.add(def.key);
   }
 
   for (const item of existing) {
-    if (!seen.has(item.key)) {
-      merged.push(item);
-      seen.add(item.key);
-    }
+    const cleanKey = (item?.key || '').trim();
+    if (!cleanKey || seenKeys.has(cleanKey)) continue;
+    const id = allocateUniqueId(item.id, cleanKey);
+    merged.push({ ...item, id, key: cleanKey });
+    seenKeys.add(cleanKey);
   }
 
   return merged;
@@ -2859,7 +2883,7 @@ export function TranslationsModule({ cms, onSaveCollection }: EditorContextProps
     setSearch('');
     setRows([
       {
-        id: `tr-${Date.now()}`,
+        id: `tr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         key: '',
         en: '',
         th: '',
@@ -2882,10 +2906,8 @@ export function TranslationsModule({ cms, onSaveCollection }: EditorContextProps
   const handleSave = async () => {
     setSaving(true);
     try {
-      await onSaveCollection(
-        'translations',
-        rows.filter((r) => r.key.trim())
-      );
+      const normalized = mergeSiteTextRows(rows.filter((r) => r.key.trim()));
+      await onSaveCollection('translations', normalized);
     } finally {
       setSaving(false);
     }

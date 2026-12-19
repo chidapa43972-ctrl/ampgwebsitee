@@ -616,7 +616,11 @@ export function SchedulePage({ lang }: { lang: Language }) {
       <section className="bg-[#FFFFFF] border border-[#DCEEFF] rounded-3xl p-6 sm:p-9 space-y-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-2xl font-semibold text-[#34495E]">{t.hashtagHub}</h2>
+            <h2 className="text-2xl font-semibold text-[#34495E]">
+              {t.hashtagHub.trim().toLowerCase() === 'hashtag & keyword hub'
+                ? 'Hashtag & Keyword'
+                : t.hashtagHub}
+            </h2>
             <p className="text-sm text-[#8294A5]">{t.hashtagHubSubtitle}</p>
           </div>
           <div className="relative w-full md:w-72">

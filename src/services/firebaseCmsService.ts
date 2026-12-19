@@ -91,17 +91,50 @@ function clampUrl(val: unknown): string {
   return s;
 }
 
+function ensureUniqueTranslationId(
+  preferredId: string | undefined,
+  key: string,
+  usedIds: Set<string>
+): string {
+  const candidates = [
+    preferredId ? sanitizeId(preferredId, 'tr') : '',
+    sanitizeId(`tr-${key.replace(/\./g, '-')}`, 'tr'),
+  ].filter(Boolean);
+
+  for (const candidate of candidates) {
+    if (!usedIds.has(candidate)) {
+      usedIds.add(candidate);
+      return candidate;
+    }
+  }
+
+  const base = candidates[candidates.length - 1] || 'tr';
+  let suffix = 2;
+  while (usedIds.has(`${base}-${suffix}`)) {
+    suffix += 1;
+  }
+  const uniqueId = `${base}-${suffix}`;
+  usedIds.add(uniqueId);
+  return uniqueId;
+}
+
 function mergeTranslationsWithDefaults(overrides: TranslationEntry[]): TranslationEntry[] {
   const byKey = new Map<string, TranslationEntry>();
+  const usedIds = new Set<string>();
   for (const entry of DEFAULT_TRANSLATION_ENTRIES) {
     byKey.set(entry.key, { ...entry });
+    usedIds.add(entry.id);
   }
   for (const override of overrides) {
-    if (!override?.key) continue;
-    const existing = byKey.get(override.key);
-    byKey.set(override.key, {
-      id: existing?.id || override.id || sanitizeId(`tr-${override.key.replace(/\./g, '-')}`, 'tr'),
-      key: override.key,
+    const cleanKey = typeof override?.key === 'string' ? override.key.trim() : '';
+    if (!cleanKey) continue;
+    const existing = byKey.get(cleanKey);
+    const id = existing
+      ? existing.id
+      : ensureUniqueTranslationId(override.id, cleanKey, usedIds);
+    byKey.set(cleanKey, {
+      id,
+      key: cleanKey,
       en: override.en ?? existing?.en ?? '',
       th: override.th ?? existing?.th ?? '',
       group: override.group || existing?.group || 'General',
@@ -112,14 +145,23 @@ function mergeTranslationsWithDefaults(overrides: TranslationEntry[]): Translati
 
 function extractCustomTranslations(allTranslations: TranslationEntry[]): TranslationEntry[] {
   const defaultMap = new Map(DEFAULT_TRANSLATION_ENTRIES.map((e) => [e.key, e]));
+  const defaultIds = new Map(DEFAULT_TRANSLATION_ENTRIES.map((e) => [e.id, e.key]));
+  const usedIds = new Set<string>();
+  const seenKeys = new Set<string>();
   const overrides: TranslationEntry[] = [];
   for (const entry of allTranslations) {
-    if (!entry?.key) continue;
-    const def = defaultMap.get(entry.key);
+    const cleanKey = clampStr(entry?.key, 120).trim();
+    if (!cleanKey || seenKeys.has(cleanKey)) continue;
+    seenKeys.add(cleanKey);
+    const def = defaultMap.get(cleanKey);
     if (!def || def.en !== entry.en || def.th !== entry.th || def.group !== entry.group) {
+      const collidesWithOtherDefault =
+        Boolean(entry.id) && defaultIds.has(entry.id) && defaultIds.get(entry.id) !== cleanKey;
+      const baseId = def?.id || (collidesWithOtherDefault ? undefined : entry.id);
+      const id = ensureUniqueTranslationId(baseId, cleanKey, usedIds);
       overrides.push({
-        id: sanitizeId(entry.id || `tr-${entry.key.replace(/\./g, '-')}`, 'tr'),
-        key: clampStr(entry.key, 120),
+        id,
+        key: cleanKey,
         en: clampStr(entry.en, 4000),
         th: clampStr(entry.th, 4000),
         group: clampStr(entry.group || 'General', 80, 'General'),

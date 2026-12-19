@@ -78,7 +78,7 @@ export const STATIC_TRANSLATIONS = {
       venue: 'Venue',
       time: 'Time',
       source: 'Source Link',
-      hashtagHub: 'Hashtag & Keyword Hub',
+      hashtagHub: 'Hashtag & Keyword',
       hashtagHubSubtitle: 'Search historical hashtags, copy individual tags, or copy an entire event set.',
       searchHashtags: 'Search hashtags or keywords...',
       copyTag: 'Copy',
